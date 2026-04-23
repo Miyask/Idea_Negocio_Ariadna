@@ -1,9 +1,10 @@
-import { 
-  ArrowRight, 
-  Play, 
-  Shield, 
-  Brain, 
-  Zap, 
+import React, { useState } from 'react';
+import {
+  ArrowRight,
+  Play,
+  Shield,
+  Brain,
+  Zap,
   Users,
   ChevronRight,
   Globe,
@@ -63,10 +64,10 @@ export default function Landing() {
 
       {/* Navigation */}
       <nav className="fixed top-0 w-full z-50 border-b border-outline-variant/5 bg-background/60 backdrop-blur-md px-6 lg:px-12 py-5 flex justify-between items-center transition-all">
-        <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} className="flex items-center gap-2">
+        <div className="flex items-center gap-2">
           <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-slate-950 font-black">F</div>
           <span className="text-xl font-bold tracking-tight text-white font-display">FlowCraft AI</span>
-        </motion.div>
+        </div>
         
         <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} className="flex gap-8 items-center">
           <div className="hidden lg:flex gap-10">
@@ -81,7 +82,7 @@ export default function Landing() {
 
       {/* Hero Section */}
       <section className="relative pt-48 pb-32 px-6 lg:px-12 max-w-7xl mx-auto z-10">
-        <motion.div 
+        <motion.div
           variants={container}
           initial="hidden"
           whileInView="show"
@@ -93,13 +94,13 @@ export default function Landing() {
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-primary" />
             </span>
-            <span className="text-[11px] font-bold uppercase tracking-[0.2em] font-display">System v2.0 Kinetic Engine</span>
-          </motion.div>
+             <span className="text-[11px] font-bold uppercase tracking-[0.2em] font-display">System v2.0 Kinetic Engine</span>
+           </motion.div>
 
           <motion.h1 variants={item} className="text-6xl md:text-8xl lg:text-[120px] font-black tracking-tight text-white leading-[0.85] max-w-5xl mx-auto font-display">
-            {t('hero.title')} <br />
-            <span className="bg-clip-text text-transparent bg-gradient-to-r from-primary via-secondary to-primary animate-gradient-x grayscale-[0.2] hover:grayscale-0 transition-all duration-700">{t('hero.highlight')}</span>
-          </motion.h1>
+              {t('hero.title')} <br />
+              <span className="bg-clip-text text-transparent bg-gradient-to-r from-primary via-secondary to-primary animate-gradient-x grayscale-[0.2] hover:grayscale-0 transition-all duration-700">{t('hero.highlight')}</span>
+            </motion.h1>
 
           <motion.p variants={item} className="text-slate-400 text-lg md:text-2xl font-medium max-w-3xl mx-auto leading-relaxed">
             {t('hero.desc')}
@@ -111,13 +112,13 @@ export default function Landing() {
             </NavLink>
             <button className="w-full sm:w-auto bg-surface-container/50 backdrop-blur-md border border-outline-variant/10 text-white px-10 py-5 rounded-full font-bold uppercase text-sm tracking-widest hover:bg-surface-container-high transition-all flex items-center justify-center gap-3 group">
               <Play size={18} fill="white" />
-              {t('hero.watch')}
-            </button>
-          </motion.div>
+                {t('hero.watch')}
+              </button>
+            </motion.div>
         </motion.div>
 
         {/* Hero Visual */}
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.5 }}
@@ -207,10 +208,10 @@ export default function Landing() {
       <footer className="pt-32 pb-20 px-6 lg:px-12 max-w-7xl mx-auto">
         <div className="grid lg:grid-cols-4 gap-16 lg:gap-8 pb-20 border-b border-outline-variant/5">
           <div className="lg:col-span-2 space-y-8">
-            <div className="flex items-center gap-2">
+        <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} className="flex items-center gap-2">
               <div className="w-8 h-8 rounded-lg bg-white flex items-center justify-center text-slate-950 font-black">F</div>
               <span className="text-2xl font-bold tracking-tight text-white font-display">FlowCraft AI</span>
-            </div>
+            </motion.div>
             <p className="text-slate-500 max-w-xs leading-relaxed font-medium">
               Building the kinetic backbone for digital production worldwide.
             </p>
@@ -260,7 +261,7 @@ function FeatureItem({ text }: { text: string }) {
 
 function BentoCard({ icon, title, delay }: any) {
   return (
-    <motion.div 
+    <motion.div
       initial={{ opacity: 0, scale: 0.95 }}
       whileInView={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.5, delay }}

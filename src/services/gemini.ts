@@ -1,8 +1,8 @@
-import { GoogleGenerativeAI } from '@google/genai';
+import { GenAI } from '@google/genai';
 
 const API_KEY = (import.meta as any).env?.VITE_GEMINI_API_KEY || '';
 
-const genAI = new GoogleGenerativeAI(API_KEY);
+const genAI = new GenAI(API_KEY);
 
 export interface ChatMessage {
   id: string;

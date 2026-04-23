@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { 
   Bot, 
   Send,
@@ -75,8 +75,7 @@ import {
   MicOff,
   Video,
   VideoOff,
-  Screen,
-  Monitor,
+   Monitor,
   Laptop,
   Smartphone,
   Tablet,
@@ -96,9 +95,8 @@ import {
   MapPin,
   Clock3,
   CalendarDays,
-  Globe,
-  Translate,
-  PenTool,
+   Globe,
+   PenTool,
   Eraser,
   Type,
   Hash,
@@ -116,7 +114,7 @@ import {
   Square as CheckBox,
   Circle as Dot
 } from 'lucide-react';
-import { motion, AnimatePresence, Animate } from 'motion/react';
+import { motion, AnimatePresence } from 'motion/react';
 import { useToast } from '../contexts/ToastContext';
 import { useTheme } from '../contexts/ThemeContext';
 
@@ -247,8 +245,8 @@ export default function Studio() {
 
     try {
       const API_KEY = (import.meta as any).env?.VITE_GEMINI_API_KEY || '';
-      const { GoogleGenerativeAI } = await import('@google/genai');
-      const genAI = new GoogleGenerativeAI(API_KEY);
+      const { GenAI } = await import('@google/genai');
+      const genAI = new GenAI(API_KEY);
       const model = genAI.getGenerativeModel({ model: 'gemini-2.0-flash' });
 
       const chatHistory = messages.map(m => ({

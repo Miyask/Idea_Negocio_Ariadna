@@ -1,11 +1,11 @@
-import { useState } from 'react';
-import { 
-  Settings as SettingsIcon, 
-  Globe, 
-  Bell, 
-  Shield, 
-  User, 
-  Palette, 
+import React, { useState } from 'react';
+import {
+  Settings as SettingsIcon,
+  Globe,
+  Bell,
+  Shield,
+  User,
+  Palette,
   ChevronRight,
   Database,
   Lock,
@@ -18,7 +18,7 @@ import {
 } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useLanguage } from '../contexts/LanguageContext';
-import { useTheme, THEMES } from '../contexts/ThemeContext';
+import { useTheme, THEMES, type Theme } from '../contexts/ThemeContext';
 
 type Tab = 'language' | 'appearance' | 'notifications' | 'security' | 'account';
 
@@ -69,7 +69,7 @@ export default function Settings() {
                 <p className="text-sm text-slate-500 italic">Personaliza el aspecto visual de la aplicacion.</p>
               </header>
               <div className="grid grid-cols-2 gap-4">
-                {(Object.entries(THEMES) as [typeof theme, typeof THEMES[typeof theme]][]).map(([key, value]) => (
+                {(Object.entries(THEMES) as [Theme, typeof THEMES[Theme]][]).map(([key, value]) => (
                   <ThemeOption key={key} theme={key as any} active={theme === key} onClick={() => setTheme(key as any)} name={value.name} desc={value.desc} colors={value.colors} />
                 ))}
               </div>
@@ -160,7 +160,7 @@ function LanguageOption({ active, onClick, label, code }: { active: boolean; onC
   );
 }
 
-function ThemeOption({ theme, active, onClick, name, desc, colors }: { theme: any; active: boolean; onClick: () => void; name: string; desc: string; colors: string[] }) {
+function ThemeOption({ theme, active, onClick, name, desc, colors, ...props }: { theme: any; active: boolean; onClick: () => void; name: string; desc: string; colors: string[] }) {
   return (
     <button onClick={onClick} className={`relative p-6 rounded-3xl border-2 text-left transition-all ${active ? 'border-primary bg-primary/5' : 'border-white/10 hover:border-white/30'}`}>
       <div className="flex gap-1 mb-4">

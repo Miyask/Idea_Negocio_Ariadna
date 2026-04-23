@@ -1,8 +1,9 @@
-import { 
-  Zap, 
-  Timer, 
-  Cpu, 
-  RefreshCcw, 
+import React, { useState, useEffect } from 'react';
+import {
+  Zap,
+  Timer,
+  Cpu,
+  RefreshCcw,
   ChevronRight,
   Plus,
   ArrowUpRight,
@@ -15,8 +16,6 @@ import { ACTIVITIES } from '../constants';
 import { motion } from 'motion/react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useToast } from '../contexts/ToastContext';
-
-import { useState, useEffect } from 'react';
 
 const container = {
   hidden: { opacity: 0 },
